@@ -34,7 +34,7 @@ TMessagesProj_AppHockeyApp/afat/
 TMessagesProj_AppStandalone/afat/
 TMessagesProj_AppHuawei/afat/
 # jni/prebuild: upstream commits the static archives its build_*.sh scripts
-# produce (15 per ABI) plus the ABI-dependent ffmpeg headers. F-Droid cannot
+# produce (17 per ABI) plus the ABI-dependent ffmpeg headers. F-Droid cannot
 # ship binaries it did not build, so we run those same scripts over the pinned
 # submodules and treat everything they write as generated.
 TMessagesProj/jni/prebuild/lib/
@@ -43,6 +43,8 @@ TMessagesProj/jni/prebuild/pkgconfig/
 TMessagesProj/jni/prebuild/build/
 # Call core wasm module as a C array, built by jni/build_wasm_core.sh.
 TMessagesProj/jni/voip/ReferenceCoreEmbedded.cpp
+# Widget sandbox QuickJS bytecode, built by jni/build_widget_bytecode.sh.
+TMessagesProj/src/main/assets/WidgetSandbox/WidgetJS/*.qbc
 API_KEYS
 .env
 # Written at the repo root by .github/actions/jni-cache-fingerprint, hashed

@@ -45,6 +45,8 @@
     <string name="MercurygramDisableLinkPreviewsAbout">Не загружать предпросмотр веб-страниц при наборе сообщения. Это не даёт серверам Telegram загружать ссылки, которые вы вводите или вставляете. Предпросмотр остаётся отключённым во всех чатах.</string>
     <string name="MercurygramPreferSecretChats">Начинать новые чаты как секретные</string>
     <string name="MercurygramPreferSecretChatsAbout">Когда вы нажимаете кнопку создания, чтобы начать новый разговор, создаётся сквозным образом зашифрованный секретный чат вместо обычного. Секретные чаты хранятся только на этом устройстве и не синхронизируются между вашими устройствами. Существующие чаты и другие способы открыть чат не затрагиваются.</string>
+    <string name="MercurygramSecretChatAccessibility">Разрешить программам чтения с экрана читать секретные чаты</string>
+    <string name="MercurygramSecretChatAccessibilityAbout">По умолчанию выключено: сообщения секретных чатов скрыты от служб специальных возможностей. Если включить, любая активная служба специальных возможностей, а не только программа чтения с экрана, сможет читать текст ваших секретных чатов.</string>
     <string name="MercurygramUseSystemFont">Использовать системный шрифт</string>
     <string name="MercurygramUseSystemFontAbout">Заменяет встроенные шрифты Roboto на системные шрифты устройства. Уже открытые экраны может потребоваться открыть заново, чтобы изменение применилось полностью.</string>
     <string name="MercurygramShowCharCounter">Показывать счётчик символов</string>
@@ -86,10 +88,10 @@
     <string name="MercurygramTorTransport">Обход цензуры</string>
     <string name="MercurygramTorTransportDirect">Прямое подключение</string>
     <string name="MercurygramTorTransportSnowflake">Snowflake</string>
-    <string name="MercurygramTorTransportObfs4">Мосты obfs4</string>
-    <string name="MercurygramTorTransportAbout">Там, где сеть блокирует Tor напрямую (как в России и Иране), выберите Snowflake, чтобы без настройки направить рукопожатие Tor через ретранслятор с доменным фронтингом и всё равно подключиться. Или выберите мосты obfs4, если у вас есть строки мостов от @GetBridgesBot. Прямое подключение быстрее там, где Tor не заблокирован.</string>
-    <string name="MercurygramTorObfs4BridgesHint">Вставьте строки мостов obfs4, по одной в строке. Получите их у @GetBridgesBot в Telegram.</string>
-    <string name="MercurygramTorObfs4BridgesInvalid">Действительный мост obfs4 не найден. Каждая строка должна начинаться с \"obfs4\". Получите мосты у @GetBridgesBot в Telegram.</string>
+    <string name="MercurygramTorTransportBridges">Мосты (obfs4, WebTunnel)</string>
+    <string name="MercurygramTorTransportAbout">Там, где сеть блокирует Tor напрямую (как в России и Иране), выберите Snowflake, чтобы без настройки направить рукопожатие Tor через ретранслятор с доменным фронтингом и всё равно подключиться. Или выберите мосты, если у вас есть строки мостов obfs4 или WebTunnel от @GetBridgesBot или с bridges.torproject.org. WebTunnel выглядит как обычный HTTPS-трафик, и его обычно сложнее всего заблокировать. Прямое подключение быстрее там, где Tor не заблокирован.</string>
+    <string name="MercurygramTorBridgesHint">Вставьте строки мостов obfs4 или webtunnel, по одной в строке. Получите их у @GetBridgesBot в Telegram или на bridges.torproject.org.</string>
+    <string name="MercurygramTorBridgesInvalid">Действительный мост не найден. Каждая строка должна начинаться с \"obfs4\" или \"webtunnel\". Получите мосты у @GetBridgesBot в Telegram или на bridges.torproject.org.</string>
     <string name="MercurygramTorActiveProxyLocked">Отключите Tor, чтобы использовать другой прокси.</string>
     <string name="MercurygramTorInstallPlugin">Установить плагин Tor</string>
     <string name="MercurygramTorPluginDownloading">Загрузка плагина Tor…</string>
@@ -150,9 +152,12 @@
     <string name="MercurygramTranscribeOfflineFileUnavailable">Расшифровка на устройстве: аудиофайл недоступен. Сначала попробуйте воспроизвести сообщение.</string>
     <string name="MercurygramTranscribeOfflineDecodeFailed">Расшифровка на устройстве: не удалось декодировать аудио.</string>
     <string name="MercurygramTranscribeOfflineFailed">Расшифровка на устройстве не удалась.</string>
-    <string name="MercurygramEmojiTitle">Свой набор эмодзи</string>
-    <string name="MercurygramEmojiRowAbout">Загрузите свои изображения эмодзи вместо встроенного набора.</string>
+    <string name="MercurygramEmojiTitle">Эмодзи</string>
+    <string name="MercurygramEmojiRowAbout">Используйте системный шрифт эмодзи или загрузите свои изображения вместо встроенного набора.</string>
     <string name="MercurygramEmojiRowDisabled">Выкл.</string>
+    <string name="MercurygramEmojiRowSystem">Системные эмодзи</string>
+    <string name="MercurygramEmojiUseSystem">Системные эмодзи</string>
+    <string name="MercurygramEmojiUseSystemInfo">Рисовать эмодзи системным шрифтом телефона. Отсутствующие в шрифте эмодзи берутся из встроенного набора.</string>
     <string name="MercurygramEmojiEnable">Использовать свой набор эмодзи</string>
     <string name="MercurygramEmojiEnableInfo">Показывать эмодзи из импортированного набора вместо встроенного. Отсутствующие в наборе эмодзи берутся из встроенного.</string>
     <string name="MercurygramEmojiImport">Импорт набора из файла</string>
@@ -162,7 +167,7 @@
     <string name="MercurygramEmojiNotInstalled">Набор не установлен</string>
     <string name="MercurygramEmojiImported">Набор эмодзи импортирован.</string>
     <string name="MercurygramEmojiImportFailed">Не удалось импортировать набор эмодзи.</string>
-    <string name="MercurygramEmojiAbout">Выберите .zip с изображениями эмодзи или официальный APK Telegram, чтобы извлечь эмодзи из него. Набор — это ваш собственный файл, он хранится на устройстве и никогда не передаётся. Отсутствующие эмодзи берутся из встроенного набора.</string>
+    <string name="MercurygramEmojiAbout">Выберите .zip с изображениями эмодзи, официальный APK Telegram, чтобы извлечь эмодзи из него, или файл emoji.pack. Набор — это ваш собственный файл, он хранится на устройстве и никогда не передаётся. Отсутствующие эмодзи берутся из встроенного набора.</string>
     <string name="MercurygramTranslationAlternativeSection">Альтернативный HTTP-бэкенд</string>
     <string name="MercurygramTranslationAlternativeEngine">Движок</string>
     <string name="MercurygramTranslationAlternativeInstance">Экземпляр</string>
@@ -175,6 +180,9 @@
     <string name="MercurygramTranslationAlternativeEngineGoogle">Google (через Mozhi)</string>
     <string name="MercurygramTranslationAlternativeEngineYandex">Yandex</string>
     <string name="MercurygramTranslationPoweredBy">Переводы выполняет\n**%1$s**.</string>
+    <string name="MercurygramTranslationChatsSection">Чаты</string>
+    <string name="MercurygramHideTranslateBar">Скрыть панель перевода</string>
+    <string name="MercurygramHideTranslateBarAbout">Никогда не показывать панель «Перевести на…» вверху чатов. Чат по-прежнему можно перевести из его меню.</string>
     <string name="MercurygramCreateMention">Упомянуть</string>
     <string name="MercurygramMentionUserIdHint">ID пользователя</string>
     <string name="MercurygramMentionChoose">Выбрать контакт</string>
@@ -193,6 +201,7 @@
     <string name="MercurygramUnifiedPush">UnifiedPush</string>
     <string name="UnifiedPushDistributor">Дистрибьютор UnifiedPush</string>
     <string name="UnifiedPushDistributorWaiting">%1$s (ожидание эндпоинта)</string>
+    <string name="UnifiedPushDistributorFailed">%1$s (ошибка регистрации: %2$s)</string>
     <string name="UnifiedPushNoDistributors">Не установлено ни одного приложения-распространителя UnifiedPush. Установите его, чтобы получать push-уведомления.</string>
     <string name="MercurygramEmbeddedFcm">Google FCM (встроенный)</string>
     <string name="MercurygramEmbeddedFcmWarning">Доставляет уведомления через сервисы Google Play на этом устройстве, подписывая их шлюзом Mercurygram. В приложении нет ни одной библиотеки Google, но Google узнаёт, когда вам отправлено уведомление, а сервисы Play должны оставаться установленными. Любой другой дистрибьютор полностью исключает Google из цепочки.</string>
@@ -220,6 +229,8 @@
     <string name="MercurygramPushDiagnostics">Диагностика уведомлений</string>
     <string name="MercurygramPushDiagnosticsNever">Push пока не приходил</string>
     <string name="HiddenAccounts">Скрытые аккаунты</string>
+    <string name="MercurygramAccountOrder">Порядок аккаунтов</string>
+    <string name="MercurygramAccountOrderInfo">Перетаскивайте аккаунты, чтобы изменить их порядок в переключателе аккаунтов и настройках.</string>
     <string name="HiddenAccountsOptions">Параметры</string>
     <string name="HiddenAccountsStealthMode">Скрытный режим</string>
     <string name="HiddenAccountsStealthModeRequiresPasscodeOff">Отключите код доступа Telegram перед включением скрытного режима.</string>
@@ -262,8 +273,6 @@
     <string name="MercurygramFolder">Папка Mercurygram</string>
     <string name="MercurygramFolderInfo">Показывается только в Mercurygram, не отправляется в Telegram как папка, поэтому без ограничений на число папок и чатов. Синхронизируется между вашими приложениями Mercurygram через один файл в Избранном. Переключение у существующей папки переносит папку между Telegram и Mercurygram.</string>
     <string name="MercurygramFolderTag">Mercurygram</string>
-    <string name="MercurygramLiveLocationPaused">Трансляция геопозиции приостановлена</string>
-    <string name="MercurygramLiveLocationPausedInfo">Передача остановилась после перезагрузки устройства. Откройте Mercurygram, чтобы возобновить её.</string>
     <string name="MercurygramQrLogin">Войти по QR-коду</string>
     <string name="MercurygramQrLoginInfo">Откройте Telegram на телефоне, где вы уже вошли, перейдите в Настройки &gt; Устройства и отсканируйте этот код.</string>
     <string name="MercurygramGoToFirstMessage">К первому сообщению</string>

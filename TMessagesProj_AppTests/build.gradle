@@ -1,3 +1,14 @@
+// Kotlin is needed only by this module's existing instrumentation tests.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.0"
+    }
+}
+
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'test-generator'
@@ -35,11 +46,6 @@ android {
 
     defaultConfig.applicationId = APP_PACKAGE
 
-    // Empty for the same reason as :TMessagesProj, see its build.gradle. Here it
-    // was worse than wasteful: merge*JniLibFolders raced the native build and
-    // died on a compiler .d file that vanished mid-walk (NoSuchFileException on
-    // jni/ffmpeg/build_android/.../aacdec_usac.d).
-    sourceSets.main.jniLibs.srcDirs = []
     testBuildType "debug"
 
     // [MG] com.appmattus.fixture pulls libnarcissus-{macos,win}-*.{dylib,dll}
@@ -85,6 +91,10 @@ android {
 
     kotlinOptions {
         jvmTarget = "1.8"
+        // embedded-fcm-distributor 3.1.0 pulls kotlin-stdlib 2.3.0, newer metadata than the
+        // 2.1.0 compiler of the upstream kotlin-gradle-plugin accepts. The app itself has no
+        // Kotlin sources, so only this test module needs it. Drop once the plugin reaches 2.2+.
+        freeCompilerArgs += ["-Xskip-metadata-version-check"]
     }
 
     androidResources {
@@ -187,8 +197,8 @@ android {
         externalNativeBuild {
             cmake {
                 version '3.22.1'
-                arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-21' //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
-                targets 'tmessages.49'
+                arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-23' //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+                targets 'tmessages.49', 'twidget'
             }
         }
 

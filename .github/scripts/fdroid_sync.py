@@ -31,7 +31,7 @@ import re
 import subprocess
 import sys
 
-from fdroidserver import common
+from fdroidserver import common, metadata
 from ruamel.yaml import YAML
 
 APPS = {
@@ -157,6 +157,10 @@ def sync_app(
         new['ndk'] = ndk_ver
         for key, value in overlay.items():
             new[key] = copy.deepcopy(value)
+        # An overlay key absent from the template lands at the end; fdroid
+        # rewritemeta (a CI gate on the MR) wants fdroidserver's key order.
+        for key in sorted(new, key=lambda k: metadata.build_flags.index(k)):
+            new.move_to_end(key)
         builds.append(new)
         print(f'[{app_key}] appended {flavor} vc={new_vc}', file=sys.stderr)
 

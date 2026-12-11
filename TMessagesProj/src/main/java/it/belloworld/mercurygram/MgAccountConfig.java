@@ -29,9 +29,11 @@ public class MgAccountConfig {
     public boolean disableGlobalSearch = false;
     public boolean disableAiEditor = false;
     public boolean disableAiSummary = false;
+    public boolean hideTranslateBar = false;
     public boolean disableInstantView = false;
     public boolean disableLinkPreviews = false;
     public boolean preferSecretChats = false;
+    public boolean secretChatAccessibility = false;
     public boolean deleteForAllByDefault = false;
     public boolean stripTrackingParams = false;
     public boolean disableCloudDrafts = false;
@@ -87,9 +89,11 @@ public class MgAccountConfig {
         editor.putBoolean("disableGlobalSearch", disableGlobalSearch);
         editor.putBoolean("disableAiEditor", disableAiEditor);
         editor.putBoolean("disableAiSummary", disableAiSummary);
+        editor.putBoolean("hideTranslateBar", hideTranslateBar);
         editor.putBoolean("disableInstantView", disableInstantView);
         editor.putBoolean("disableLinkPreviews", disableLinkPreviews);
         editor.putBoolean("preferSecretChats", preferSecretChats);
+        editor.putBoolean("secretChatAccessibility", secretChatAccessibility);
         editor.putBoolean("deleteForAllByDefault", deleteForAllByDefault);
         editor.putBoolean("stripTrackingParams", stripTrackingParams);
         editor.putBoolean("disableCloudDrafts", disableCloudDrafts);
@@ -115,9 +119,11 @@ public class MgAccountConfig {
         disableGlobalSearch = preferences.getBoolean("disableGlobalSearch", false);
         disableAiEditor = preferences.getBoolean("disableAiEditor", false);
         disableAiSummary = preferences.getBoolean("disableAiSummary", false);
+        hideTranslateBar = preferences.getBoolean("hideTranslateBar", false);
         disableInstantView = preferences.getBoolean("disableInstantView", false);
         disableLinkPreviews = preferences.getBoolean("disableLinkPreviews", false);
         preferSecretChats = preferences.getBoolean("preferSecretChats", false);
+        secretChatAccessibility = preferences.getBoolean("secretChatAccessibility", false);
         deleteForAllByDefault = preferences.getBoolean("deleteForAllByDefault", false);
         stripTrackingParams = preferences.getBoolean("stripTrackingParams", false);
         disableCloudDrafts = preferences.getBoolean("disableCloudDrafts", false);
@@ -149,9 +155,11 @@ public class MgAccountConfig {
         disableGlobalSearch = false;
         disableAiEditor = false;
         disableAiSummary = false;
+        hideTranslateBar = false;
         disableInstantView = false;
         disableLinkPreviews = false;
         preferSecretChats = false;
+        secretChatAccessibility = false;
         deleteForAllByDefault = false;
         stripTrackingParams = false;
         disableCloudDrafts = false;

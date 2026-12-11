@@ -48,6 +48,8 @@ public final class MgMozhiClient {
      * about 3000. 900 stays under the lowest of them for every script.
      */
     static final int MG_ALT_MAX_CHARS_PER_REQUEST = 900;
+    /** U+27E6 n U+27E7: a bracket pair every Mozhi engine passes through. */
+    static final String NEWLINE_MARKER = "\u27E6n\u27E7";
 
     /**
      * Display name of an alternative-HTTP engine id. Shared by the translation
@@ -184,10 +186,16 @@ public final class MgMozhiClient {
                 // 431 past ~4 KB, and non-Latin scripts reach that in a few
                 // hundred characters once percent-encoded). A body also keeps
                 // message text out of the mirrors' access logs.
+                // DuckDuckGo joins all lines into one, so newlines go to it
+                // as a marker it passes through untouched. Yandex mangles the
+                // marker but keeps real newlines, so only DuckDuckGo gets it.
+                final String send = SharedConfig.MG_TRANSLATE_ALT_ENGINE_DUCKDUCKGO.equals(engine)
+                        ? text.replace("\n", NEWLINE_MARKER)
+                        : text;
                 final String body = "engine=" + Uri.encode(engine)
                         + "&from=" + Uri.encode(fromCode)
                         + "&to=" + Uri.encode(toCode)
-                        + "&text=" + Uri.encode(text);
+                        + "&text=" + Uri.encode(send);
                 connection = (HttpURLConnection) new URI(instance + "/api/translate").toURL().openConnection();
                 connection.setRequestMethod("POST");
                 connection.setDoOutput(true);
@@ -242,6 +250,7 @@ public final class MgMozhiClient {
                     mgAltInstanceBanUntilMs.put(instance, System.currentTimeMillis() + MG_ALT_INSTANCE_BAN_WINDOW_MS);
                     continue;
                 }
+                translated = decodeNewlines(translated);
                 // Preserve a leading newline the engine ate, so joining the
                 // chunks back together keeps multi-paragraph layout.
                 if (text.length() > 0 && text.charAt(0) == '\n' && translated.charAt(0) != '\n') {
@@ -265,6 +274,16 @@ public final class MgMozhiClient {
             Log.e("translate", "alternative translation failed across all instances; last code=" + lastResponseCode);
         }
         return new Attempt(null, sawAttempt && allRateLimited);
+    }
+
+    /**
+     * Undo the DuckDuckGo newline marker, dropping the spaces engines put
+     * around it, and the space Google adds before every real newline.
+     */
+    static String decodeNewlines(String translated) {
+        return translated
+                .replaceAll("[ \t]*" + NEWLINE_MARKER + "[ \t]*", "\n")
+                .replaceAll("[ \t]+\n", "\n");
     }
 
     /** Statuses caused by the request itself rather than by the instance. */

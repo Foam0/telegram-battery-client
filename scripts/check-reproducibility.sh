@@ -21,7 +21,8 @@
 # Four modes:
 #
 #   determinism [<ref>]            (default; ref defaults to the working tree)
-#       Build the chosen source TWICE, then diffoscope the two unsigned APKs.
+#       Build the chosen source TWICE, the second under a different checkout
+#       path, then diffoscope the two unsigned APKs.
 #       PASS iff byte-identical. Per-change / per-PR guard against the
 #       nondeterminism that has bitten us before. Uncommitted *tracked* changes
 #       are carried into a throwaway commit (submodule gitlinks preserved) so
@@ -526,7 +527,12 @@ run_fdroid_build() {
     local snap_sha="$1"
     local vc="$2"
     local log="$3"
-    "$CE" run --rm --network=host -v "$work":/w:z -w /w/fdroiddata "$IMG" \
+    # Optional 4th arg: run the build under another mount of $work, so the
+    # checkout path differs. /w stays mounted for the recipe's Repo: path.
+    local root="${4:-/w}"
+    local mounts=(-v "$work":/w:z)
+    [ "$root" = /w ] || mounts+=(-v "$work":"$root":z)
+    "$CE" run --rm --network=host "${mounts[@]}" -w "$root/fdroiddata" "$IMG" \
         bash -euo pipefail -c "
             test -f /etc/profile.d/bsenv.sh && . /etc/profile.d/bsenv.sh
             export PATH=/opt/fdroidserver:\$PATH
@@ -573,11 +579,17 @@ case "$mode" in
     [ -n "$REPRO_VC" ] || die "could not determine versionCode from recipe"
     log "recipe: overrode latest build commit -> ${snap_sha:0:12}, vc=$REPRO_VC"
 
+    # Build #b runs under a longer checkout path: the CI gradle build and the
+    # F-Droid buildserver never share one, so path-dependent output must fail
+    # here too, not only in verify.
     for tag in a b; do
-        log "fdroid build #$tag ($APPID:$REPRO_VC @ ${snap_sha:0:12})"
-        run_fdroid_build "$snap_sha" "$REPRO_VC" "$work/build-$tag.log"
+        root=/w; [ "$tag" = a ] || root=/w-repro-path-b
+        log "fdroid build #$tag ($APPID:$REPRO_VC @ ${snap_sha:0:12}, under $root)"
+        run_fdroid_build "$snap_sha" "$REPRO_VC" "$work/build-$tag.log" "$root"
         cp "$work"/fdroiddata/tmp/${APPID}_${REPRO_VC}.apk "$work/out-$tag.apk"
-        rm -f "$work"/fdroiddata/tmp/${APPID}_*.apk
+        rm -f "$work"/fdroiddata/tmp/${APPID}_*.apk 2>/dev/null ||
+            "$CE" run --rm -v "$work":/w:z docker.io/library/debian:trixie-slim \
+                sh -c "rm -f /w/fdroiddata/tmp/${APPID}_*.apk"
     done
 
     log "compare the two builds (diffoscope, outside the build env, sigs excluded)"

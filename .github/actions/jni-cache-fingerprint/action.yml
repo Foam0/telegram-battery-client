@@ -1,8 +1,9 @@
 name: Compute JNI cache fingerprint
 description: >-
   Writes .jni-cache-fingerprint at the repo root. The fingerprint folds in
-  submodule HEAD SHAs (boringssl, dav1d, ffmpeg, libvpx, td, wamr), a
-  sha256sum of the jni/prebuild build scripts and jni/patch_*.sh, the host
+  submodule HEAD SHAs (boringssl, dav1d, ffmpeg, libvpx, td, wamr, tgcalls,
+  wallet-engine, libprisma, boost-regex), a sha256sum of the jni/prebuild
+  build scripts, jni/patch_*.sh and the gram-wallet/prisma sources, the host
   toolchain versions, and the gradle-pinned NDK + build-tools versions. Both the
   _prewarm-native reusable workflow and the build-mg composite invoke
   this so the hashFiles() input is byte-identical and the cache keys
@@ -32,6 +33,10 @@ runs:
           TMessagesProj/jni/third_party/ffmpeg
           TMessagesProj/jni/third_party/libvpx
           TMessagesProj/jni/third_party/wamr
+          TMessagesProj/jni/tgcalls
+          TMessagesProj/jni/wallet-engine
+          TMessagesProj/jni/third_party/libprisma
+          TMessagesProj/jni/third_party/boost-regex
         )
 
         # Every archive is produced by upstream's jni/prebuild/*.sh, driven
@@ -41,6 +46,11 @@ runs:
           TMessagesProj/jni/patch_*.sh
           TMessagesProj/jni/setup_rust.sh
         )
+        # In-tree sources of the wallet and prisma archives (adapter crate,
+        # Cargo.lock, rust-toolchain.toml, prisma CMake project), plus the
+        # submodule patches the build scripts apply (ours and upstream's).
+        mapfile -t scripts_extra < <(git ls-files TMessagesProj/jni/gram-wallet TMessagesProj/jni/prisma TMessagesProj/jni/patches TMessagesProj/jni/prebuild/patches)
+        scripts+=("${scripts_extra[@]}")
 
         # Host toolchain versions. nasm + gperf emit bytes that end up
         # embedded in our .a outputs (libvpx/dav1d SIMD assembly, boringssl

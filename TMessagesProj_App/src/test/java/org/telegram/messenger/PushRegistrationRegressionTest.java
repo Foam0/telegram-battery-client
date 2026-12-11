@@ -19,7 +19,7 @@ import org.telegram.tgnet.ConnectionsManager;
 public class PushRegistrationRegressionTest {
     // Control the dispatch boundary so native transport and UI mocks stay on
     // the test thread. The production token/account selection code still runs.
-    @Implements(DispatchQueue.class)
+    @Implements(DispatchQueue2.class)
     public static class ImmediateQueue {
         @Implementation public void __constructor__(String name) {}
         @Implementation public void __constructor__(String name,boolean start) {}

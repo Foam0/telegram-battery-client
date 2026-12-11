@@ -24,6 +24,21 @@ it.belloworld.mercurygram:
     # Neither build reads them (absl tests are off, wamr builds vmlib only).
     - TMessagesProj/jni/third_party/absl/absl/time/internal/cctz/testdata
     - TMessagesProj/jni/third_party/wamr/tests
+    # Parts of the vendored widget engine (jni/twidget) the native build does
+    # not compile: demo apps and their Gradle projects, the other platforms'
+    # copies of the bundles with their prebuilt QuickJS bytecode, and the
+    # web build's wasm engine. The app's own bytecode is built from source
+    # by jni/build_widget_bytecode.sh.
+    - TMessagesProj/jni/twidget/widget-sandbox/apps
+    - TMessagesProj/jni/twidget/widget-sandbox/packages/android
+    - TMessagesProj/jni/twidget/widget-sandbox/packages/quickjs-wasm
+    - TMessagesProj/jni/twidget/widget-sandbox/packages/desktop/WidgetJS
+    - TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/WidgetSandbox
+    - TMessagesProj/jni/twidget/twidget/demos/android
+  # Mesh, animation and camera tables of the 3D diamond the app renders at
+  # runtime: raw float arrays upstream ships as assets, not executable code.
+  scanignore:
+    - TMessagesProj/src/main/assets/models/diamond_ios
   prebuild:
     - echo -e 'APP_ID = 575730\nAPP_HASH = 723c7927097f8487d229438af766e329' > API_KEYS
     - echo 'QUIET_NATIVE_BUILD=true' >> ../local.properties

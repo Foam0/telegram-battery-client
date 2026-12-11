@@ -4,7 +4,7 @@ This fork keeps the Telegram client core from Mercurygram/Telegram Android and a
 
 ## Base
 
-- Telegram base: [Mercurygram](https://github.com/Mercurygram/Mercurygram), stable version tag `12.10.6.1`, commit `786811f8e907c6e1b4f8309813588670ee7c1ec6`.
+- Telegram base: [Mercurygram](https://github.com/Mercurygram/Mercurygram), stable version tag `13.2.2.1`, commit `d59e590a6fb86d48ec57edc6b7564b0fe18d0653`.
 - Upstream core: [Telegram Android](https://github.com/DrKLO/Telegram), GPL-2.0 family according to Telegram's app source page.
 - Push model: native Telegram Firebase Cloud Messaging is restored as the automatic path when no external UnifiedPush distributor is available. UnifiedPush/WebPush and Mercurygram's embedded FCM distributor remain available as fallbacks or explicit alternatives.
 - VPN/proxy engine: [sing-box](https://github.com/SagerNet/sing-box) / `libbox.aar`, GPL-3.0-or-later.
@@ -54,7 +54,7 @@ Use JDK 17 and the Android SDK/NDK versions above:
 export JAVA_HOME=/path/to/jdk17
 export ANDROID_HOME=/path/to/android-sdk
 export ANDROID_SDK_ROOT="$ANDROID_HOME"
-./gradlew -PMG_BUILD_TAG=12.10.6.1 :TMessagesProj_App:assembleAfatFdArm64Debug
+./gradlew -PMG_BUILD_TAG=13.2.2.1 :TMessagesProj_App:assembleAfatFdArm64Debug
 ```
 
 The debug APK is written to:

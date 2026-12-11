@@ -45,6 +45,8 @@
     <string name="MercurygramDisableLinkPreviewsAbout">Non recuperare le anteprime delle pagine web durante la scrittura. Questo impedisce ai server di Telegram di caricare i link che digiti o incolli. Le anteprime restano disattivate in tutte le chat.</string>
     <string name="MercurygramPreferSecretChats">Avvia le nuove chat come segrete</string>
     <string name="MercurygramPreferSecretChatsAbout">Quando tocchi il pulsante di composizione per iniziare una nuova conversazione, crea una chat segreta cifrata end-to-end invece di una normale. Le chat segrete restano solo su questo dispositivo e non si sincronizzano tra i tuoi dispositivi. Le chat esistenti e gli altri modi per aprire una chat non sono interessati.</string>
+    <string name="MercurygramSecretChatAccessibility">Consenti agli screen reader di leggere le chat segrete</string>
+    <string name="MercurygramSecretChatAccessibilityAbout">Disattivato per impostazione predefinita: i messaggi delle chat segrete sono nascosti ai servizi di accessibilità. Se attivo, ogni servizio di accessibilità abilitato, non solo il tuo screen reader, può leggere il testo delle tue chat segrete.</string>
     <string name="MercurygramUseSystemFont">Usa il font di sistema</string>
     <string name="MercurygramUseSystemFontAbout">Sostituisce i font Roboto inclusi con i font di sistema del dispositivo. Le schermate già aperte potrebbero dover essere riaperte perché la modifica abbia pieno effetto.</string>
     <string name="MercurygramShowCharCounter">Mostra il contatore dei caratteri</string>
@@ -86,10 +88,10 @@
     <string name="MercurygramTorTransport">Anti-censura</string>
     <string name="MercurygramTorTransportDirect">Connessione diretta</string>
     <string name="MercurygramTorTransportSnowflake">Snowflake</string>
-    <string name="MercurygramTorTransportObfs4">Bridge obfs4</string>
-    <string name="MercurygramTorTransportAbout">Dove una rete blocca Tor direttamente (come in Russia e Iran), scegli Snowflake per instradare l\'handshake di Tor attraverso un relay con domain fronting così da riuscire comunque a connetterti, senza configurazione. Oppure scegli i bridge obfs4 se hai le righe dei bridge da @GetBridgesBot. La connessione diretta è la più veloce dove Tor non è bloccato.</string>
-    <string name="MercurygramTorObfs4BridgesHint">Incolla le righe dei bridge obfs4, una per riga. Ottienile da @GetBridgesBot su Telegram.</string>
-    <string name="MercurygramTorObfs4BridgesInvalid">Nessun bridge obfs4 valido trovato. Ogni riga deve iniziare con \"obfs4\". Ottieni i bridge da @GetBridgesBot su Telegram.</string>
+    <string name="MercurygramTorTransportBridges">Bridge (obfs4, WebTunnel)</string>
+    <string name="MercurygramTorTransportAbout">Dove una rete blocca Tor direttamente (come in Russia e Iran), scegli Snowflake per instradare l\'handshake di Tor attraverso un relay con domain fronting così da riuscire comunque a connetterti, senza configurazione. Oppure scegli Bridge se hai righe di bridge obfs4 o WebTunnel da @GetBridgesBot o bridges.torproject.org. WebTunnel sembra normale traffico HTTPS ed è spesso il più difficile da bloccare. La connessione diretta è la più veloce dove Tor non è bloccato.</string>
+    <string name="MercurygramTorBridgesHint">Incolla le righe dei bridge obfs4 o webtunnel, una per riga. Ottienile da @GetBridgesBot su Telegram o da bridges.torproject.org.</string>
+    <string name="MercurygramTorBridgesInvalid">Nessun bridge valido trovato. Ogni riga deve iniziare con \"obfs4\" o \"webtunnel\". Ottieni i bridge da @GetBridgesBot su Telegram o da bridges.torproject.org.</string>
     <string name="MercurygramTorActiveProxyLocked">Disattiva Tor per usare un altro proxy.</string>
     <string name="MercurygramTorInstallPlugin">Installa plugin Tor</string>
     <string name="MercurygramTorPluginDownloading">Download del plugin Tor in corso…</string>
@@ -150,9 +152,12 @@
     <string name="MercurygramTranscribeOfflineFileUnavailable">Trascrizione sul dispositivo: file audio non disponibile. Prova prima a riprodurre il messaggio.</string>
     <string name="MercurygramTranscribeOfflineDecodeFailed">Trascrizione sul dispositivo: impossibile decodificare l\'audio.</string>
     <string name="MercurygramTranscribeOfflineFailed">Trascrizione sul dispositivo non riuscita.</string>
-    <string name="MercurygramEmojiTitle">Pacchetto emoji personalizzato</string>
-    <string name="MercurygramEmojiRowAbout">Carica le tue immagini emoji al posto del set integrato.</string>
+    <string name="MercurygramEmojiTitle">Emoji</string>
+    <string name="MercurygramEmojiRowAbout">Usa il font emoji di sistema o carica le tue immagini emoji al posto del set integrato.</string>
     <string name="MercurygramEmojiRowDisabled">Disattivato</string>
+    <string name="MercurygramEmojiRowSystem">Emoji di sistema</string>
+    <string name="MercurygramEmojiUseSystem">Usa emoji di sistema</string>
+    <string name="MercurygramEmojiUseSystemInfo">Disegna le emoji con il font emoji del telefono. Le emoji assenti nel font usano il set integrato.</string>
     <string name="MercurygramEmojiEnable">Usa pacchetto emoji personalizzato</string>
     <string name="MercurygramEmojiEnableInfo">Mostra le emoji da un pacchetto importato anziché dal set integrato. Le emoji mancanti nel pacchetto usano quelle integrate.</string>
     <string name="MercurygramEmojiImport">Importa pacchetto da file</string>
@@ -162,7 +167,7 @@
     <string name="MercurygramEmojiNotInstalled">Nessun pacchetto installato</string>
     <string name="MercurygramEmojiImported">Pacchetto emoji importato.</string>
     <string name="MercurygramEmojiImportFailed">Impossibile importare il pacchetto emoji.</string>
-    <string name="MercurygramEmojiAbout">Scegli un file .zip con immagini emoji, o un APK ufficiale di Telegram da cui estrarre le emoji. Il pacchetto è un tuo file, salvato sul dispositivo e mai condiviso. Le emoji mancanti usano il set integrato.</string>
+    <string name="MercurygramEmojiAbout">Scegli un file .zip con immagini emoji, un APK ufficiale di Telegram da cui estrarre le emoji, o un file emoji.pack. Il pacchetto è un tuo file, salvato sul dispositivo e mai condiviso. Le emoji mancanti usano il set integrato.</string>
     <string name="MercurygramTranslationAlternativeSection">Backend HTTP alternativo</string>
     <string name="MercurygramTranslationAlternativeEngine">Motore</string>
     <string name="MercurygramTranslationAlternativeInstance">Istanza</string>
@@ -175,6 +180,9 @@
     <string name="MercurygramTranslationAlternativeEngineGoogle">Google (tramite Mozhi)</string>
     <string name="MercurygramTranslationAlternativeEngineYandex">Yandex</string>
     <string name="MercurygramTranslationPoweredBy">Le traduzioni sono fornite da\n**%1$s**.</string>
+    <string name="MercurygramTranslationChatsSection">Chat</string>
+    <string name="MercurygramHideTranslateBar">Nascondi barra di traduzione</string>
+    <string name="MercurygramHideTranslateBarAbout">Non mostrare mai la barra ‘Traduci in…’ in cima alle chat. Puoi comunque tradurre una chat dal suo menu.</string>
     <string name="MercurygramCreateMention">Menziona</string>
     <string name="MercurygramMentionUserIdHint">ID utente</string>
     <string name="MercurygramMentionChoose">Scegli contatto</string>
@@ -193,6 +201,7 @@
     <string name="MercurygramUnifiedPush">UnifiedPush</string>
     <string name="UnifiedPushDistributor">Distributore UnifiedPush</string>
     <string name="UnifiedPushDistributorWaiting">%1$s (in attesa dell\'endpoint)</string>
+    <string name="UnifiedPushDistributorFailed">%1$s (registrazione non riuscita: %2$s)</string>
     <string name="UnifiedPushNoDistributors">Nessuna app distributore UnifiedPush installata. Installane una per ricevere le notifiche push.</string>
     <string name="MercurygramEmbeddedFcm">Google FCM (integrato)</string>
     <string name="MercurygramEmbeddedFcmWarning">Consegna le notifiche tramite i Google Play Services presenti sul dispositivo, firmate dal gateway di Mercurygram. L\'app non include alcuna libreria Google, ma Google sa quando ti viene inviata una notifica e i Play Services devono restare installati. Qualsiasi altro distributore tiene Google del tutto fuori dal percorso.</string>
@@ -220,6 +229,8 @@
     <string name="MercurygramPushDiagnostics">Diagnostica notifiche</string>
     <string name="MercurygramPushDiagnosticsNever">Nessun push ricevuto</string>
     <string name="HiddenAccounts">Account nascosti</string>
+    <string name="MercurygramAccountOrder">Riordina account</string>
+    <string name="MercurygramAccountOrderInfo">Trascina gli account per cambiarne l\'ordine nel selettore account e nelle impostazioni.</string>
     <string name="HiddenAccountsOptions">Opzioni</string>
     <string name="HiddenAccountsStealthMode">Modalità invisibile</string>
     <string name="HiddenAccountsStealthModeRequiresPasscodeOff">Disattiva il codice di accesso di Telegram prima di attivare la modalità invisibile.</string>
@@ -262,8 +273,6 @@
     <string name="MercurygramFolder">Cartella Mercurygram</string>
     <string name="MercurygramFolderInfo">Visibile solo in Mercurygram, non viene mai inviata a Telegram come cartella, quindi nessun limite di cartelle o chat. Sincronizzata tra le tue app Mercurygram tramite un file nei Messaggi salvati. Cambiarlo su una cartella esistente sposta la cartella tra Telegram e Mercurygram.</string>
     <string name="MercurygramFolderTag">Mercurygram</string>
-    <string name="MercurygramLiveLocationPaused">Posizione in tempo reale in pausa</string>
-    <string name="MercurygramLiveLocationPausedInfo">La condivisione si è interrotta al riavvio del dispositivo. Apri Mercurygram per riprenderla.</string>
     <string name="MercurygramQrLogin">Accedi con codice QR</string>
     <string name="MercurygramQrLoginInfo">Apri Telegram su un telefono dove hai già effettuato l\'accesso, vai in Impostazioni &gt; Dispositivi e scansiona questo codice.</string>
     <string name="MercurygramGoToFirstMessage">Vai al primo messaggio</string>

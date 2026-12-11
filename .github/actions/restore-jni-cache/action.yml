@@ -23,6 +23,7 @@ runs:
         path: |
           TMessagesProj/jni/prebuild/lib/${{ inputs.abi }}
           TMessagesProj/jni/prebuild/include/${{ inputs.abi }}
+          TMessagesProj/jni/prebuild/include/wallet-engine
           TMessagesProj/jni/td/td/generate/auto
           TMessagesProj/jni/td/tdutils/generate/auto
         key: jni-native-${{ runner.os }}-${{ inputs.abi }}-ndk${{ env.NDK_VERSION }}-${{ hashFiles('.jni-cache-fingerprint') }}

@@ -42,23 +42,10 @@ android {
 
     defaultConfig.applicationId = APP_PACKAGE
 
-    // [MG] compress native .so in the APK (AGP default since 4.1 is uncompressed).
-    // ~13 MB smaller download on the single-ABI F-Droid build. Deterministic.
-    packaging {
-        jniLibs {
-            useLegacyPackaging = true
-        }
-    }
-
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
     }
-
-    // Empty for the same reason as :TMessagesProj, see its build.gradle.
-    // Emptying it also removes the merge-vs-native-build race outright, which
-    // the mustRunAfter ordering that used to live here only papered over.
-    sourceSets.main.jniLibs.srcDirs = []
 
     aaptOptions {
         cruncherEnabled = false
@@ -111,6 +98,12 @@ android {
             enableV2Signing true
             enableV3Signing true
             enableV4Signing false
+        }
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
         }
     }
 
@@ -194,25 +187,6 @@ android {
             }
             ext {
                 abiVersionCode = 1
-            }
-            buildConfigField "boolean", "BUNDLE", "true"
-        }
-        bundleAfat_SDK23 {
-            ndk {
-                abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
-            }
-            sourceSets.debug {
-                manifest.srcFile '../TMessagesProj/config/debug/AndroidManifest_SDK23.xml'
-            }
-            sourceSets.release {
-                manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_SDK23.xml'
-            }
-            sourceSets.hardened {
-                manifest.srcFile '../TMessagesProj/config/hardened/AndroidManifest_SDK23.xml'
-            }
-            minSdkVersion 23
-            ext {
-                abiVersionCode = 2
             }
             buildConfigField "boolean", "BUNDLE", "true"
         }
@@ -350,7 +324,7 @@ android {
             cmake {
                 version '3.22.1'
                 arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-24' // , '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
-                targets 'tmessages.49'
+                targets 'tmessages.49', 'twidget'
             }
         }
     }

@@ -2,7 +2,7 @@
 
 Персональный форк [Mercurygram](https://github.com/Mercurygram/Mercurygram) на базе Telegram Android. Я сделал его для двух основных задач: снизить фоновую нагрузку клиента и встроить VLESS-подключение, которое используется только Telegram и не поднимает системный VPN.
 
-Это не реализация Telegram или MTProto с нуля. Авторизация, чаты, хранение данных, медиа и основной интерфейс взяты из Mercurygram/Telegram Android. Ниже перечислены именно изменения этой ветки относительно стабильного Mercurygram `12.10.6.1`.
+Это не реализация Telegram или MTProto с нуля. Авторизация, чаты, хранение данных, медиа и основной интерфейс взяты из Mercurygram/Telegram Android. Ниже перечислены именно изменения этой ветки относительно стабильного Mercurygram `13.2.2.1`.
 
 ## Что я сделал
 
@@ -115,7 +115,7 @@ APP_HASH = 0123456789abcdef0123456789abcdef
 
 ```bash
 ./gradlew \
-  -PMG_BUILD_TAG=12.10.6.1 \
+  -PMG_BUILD_TAG=13.2.2.1 \
   :TMessagesProj_App:assembleAfatFdArm64Hardened
 ```
 
@@ -168,7 +168,7 @@ scripts/check-sensitive-logs.sh
 
 ## База и лицензия
 
-- База ветки: стабильный Mercurygram `12.10.6.1`, commit `786811f8e907c6e1b4f8309813588670ee7c1ec6`.
+- База ветки: стабильный Mercurygram `13.2.2.1`, commit `d59e590a6fb86d48ec57edc6b7564b0fe18d0653`.
 - Исходный проект: [Mercurygram](https://github.com/Mercurygram/Mercurygram).
 - Telegram Android: [DrKLO/Telegram](https://github.com/DrKLO/Telegram).
 - VLESS-движок: [sing-box](https://github.com/SagerNet/sing-box) / libbox.
